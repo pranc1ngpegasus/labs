@@ -30,7 +30,7 @@ macOS / Linux / Windows で同じ操作・同じファイル形式で録音で�
    テスト可能な純 Rust の層に置く。CI はここをヘッドレスで検証する。
 5. **リポジトリ規約の踏襲。** 単一 Cargo workspace + crane による Nix ビルド、厳格 lint
    (`unsafe_code` / `unwrap_used` / `panic` deny、clippy `pedantic` + `nursery` deny)、
-   jdx/usage (`usage-rs`) ベースの CLI、`tokio::signal` による Ctrl-C 処理(koe-cli と同型)。
+   jdx/usage (`usage-rs`) ベースの CLI、`tokio::signal` による Ctrl-C 処理(`ren` と同型)。
 
 ## ドキュメント Index
 

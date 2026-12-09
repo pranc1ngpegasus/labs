@@ -61,7 +61,8 @@ oto/
 └── docs/spec/
 ```
 
-トレイト `AudioEncoder`(oto-encode に定義、koe-core の `AudioEncoder` と同コンセプト):
+トレイト `AudioEncoder`(oto-encode に定義。koe の録音系はこの抽象を持たず、
+`koe-record-core` が Ogg Opus と WAV の書き出しを直接持つ):
 
 ```rust
 trait AudioEncoder: Send {
@@ -148,7 +149,7 @@ flowchart LR
 | `--duration <secs>` 満了 | シグナルと同じ正常停止 | 0 |
 | デバイスエラー / I/O エラー | エラー表示、可能なら `finalize()` | 1–4(下表) |
 
-`MainError` と終了コードは koe-cli と同一の割り当てに揃える(03 参照)。
+`MainError` と終了コードの割り当ては oto の CLI で決める(03 参照)。
 
 ## エラー設計
 

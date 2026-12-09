@@ -18,7 +18,7 @@ writes either **WAV** (lossless, preserving the source format) or **Ogg/Opus**
 - Opus encoding uses [shiguredo/opus-rs](https://github.com/shiguredo/opus-rs)
   with the Ogg container assembled in pure Rust.
 - A long-term roadmap adds offline transcription (the design docs describe how
-  it relates to the macOS-only `koe`).
+  it relates to `koe`, the desktop dictation and recorder).
 
 ## Install / build
 

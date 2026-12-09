@@ -49,18 +49,24 @@
           rustToolchain = pkgs.rust-bin.stable.latest.default;
           craneLib = (inputs.crane.mkLib pkgs).overrideToolchain rustToolchain;
           src = pkgs.lib.cleanSourceWith {
-            # keep non-Rust sources: ren's assets/bundled + README (include_str!),
-            # and the native shim/header that koe-transcribe compiles with cc.
+            # keep non-Rust sources: ren's assets/bundled + README (include_str!).
+            #
+            # `koe/` is subtracted: it is a workspace with its own flake, lock,
+            # and toolchain, so a change there must not give this workspace's
+            # derivations a new store path.
             src = ./.;
             filter =
               path: type:
               let
                 p = toString path;
+                koe = toString ./koe;
               in
-              builtins.match ".*/(bundled|assets)(/.*)?$" p != null
-              || pkgs.lib.hasSuffix "/README.md" p
-              || builtins.match ".*\\.(m|h)$" p != null
-              || craneLib.filterCargoSources path type;
+              !(p == koe || pkgs.lib.hasPrefix "${koe}/" p)
+              && (
+                builtins.match ".*/(bundled|assets)(/.*)?$" p != null
+                || pkgs.lib.hasSuffix "/README.md" p
+                || craneLib.filterCargoSources path type
+              );
           };
 
           # oto build prerequisites (design 05):
@@ -202,19 +208,6 @@
                 audioEnv
                 ;
             };
-            koe = import ./koe/package.nix {
-              inherit (pkgs) stdenv;
-              inherit
-                craneLib
-                src
-                version
-                cargoArtifacts
-                cargoVendorDir
-                audioNativeBuildInputs
-                audioBuildInputs
-                audioEnv
-                ;
-            };
             ren = import ./ren/package.nix {
               inherit (pkgs) stdenv;
               inherit
@@ -245,7 +238,6 @@
               name = "labs-all";
               paths = [
                 config.packages.sui
-                config.packages.koe
                 config.packages.ren
                 config.packages.oto
               ];
@@ -269,13 +261,11 @@
               nixfmt.enable = true;
               rustfmt.enable = true;
               rustfmt.package = rustToolchain;
+              # koe's `koe-transcribe-macos` compiles `shim/SpeechShim.swift`.
               swift-format.enable = true;
               taplo.enable = true;
               yamlfmt.enable = true;
             };
-            settings.global.excludes = [
-              "koe/koe-native/generated/**"
-            ];
           };
         };
 

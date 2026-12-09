@@ -57,10 +57,10 @@ depends: [01-requirements, 05-nix-packaging]
 
 - **クロスプラットフォーム転写(ロードマップ)**: ローカル ASR エンジン抽象(whisper.cpp 系 /
   sherpa-onnx / Vosk 等)を oto に追加し、macOS エンジンとして koe の on-device ASR
-  (koe-ffi / koe-native の SpeechAnalyzer ブリッジ)を再利用する。
+  (`koe-transcribe-macos` の SpeechAnalyzer ブリッジ)を再利用する。
   **統合判断ポイント = ASR エンジン選定時**(01-requirements「oto の将来像と koe との関係」参照)。
-- **トランスクリプト形式の整合**: 転写実装時は koe の既存スキーマ(koe-core/transcript の
-  JSON cues 等)と出力形式を揃える(形式の設計のみ先に決めておく。実装はエンジン選定後)。
+- **トランスクリプト形式の整合**: 転写実装時は koe の既存スキーマ(`koe-session-store` の
+  transcripts 等)と出力形式を揃える(形式の設計のみ先に決めておく。実装はエンジン選定後)。
 - `oto encode`(既存 wav → ogg 変換): エンコーダは既に分離されているので追加コスト小。
 - `usage` CLI(jdx/usage)による Shell completions / Markdown ドキュメント生成
   (usage-rs の derive が出力する KDL 仕様から `usage` ツールで生成できる)。

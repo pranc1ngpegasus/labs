@@ -1,0 +1,41 @@
+[package]
+description = "Menu bar and overlay desktop recorder for koe"
+edition.workspace = true
+license.workspace = true
+name = "koe-desktop"
+version.workspace = true
+
+[lib]
+name = "koe_desktop"
+path = "src/lib.rs"
+
+[[bin]]
+name = "koe-desktop"
+path = "src/main.rs"
+
+[dependencies]
+chrono.workspace = true
+enigo.workspace = true
+global-hotkey.workspace = true
+gpui-kit.workspace = true
+koe-capture.workspace = true
+koe-record.workspace = true
+koe-session-store.workspace = true
+koe-transcribe.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+arboard.workspace = true
+tray-icon = { workspace = true, features = ["ksni"] }
+x11rb.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tray-icon.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+tray-icon.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

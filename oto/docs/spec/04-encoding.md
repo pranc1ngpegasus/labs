@@ -139,8 +139,9 @@ OpusTags:
 
 ### なぜ自前ヘッダ + `ogg` クレートか
 
-- koe は自前の Ogg ライタを持つが、Vorbis 専用(`koe-core/src/codec/ogg.rs`)。Opus の
-  pre-skip / granule 計算は Vorbis と異なるため流用しない。
+- koe は `koe-record-core` に Opus の Ogg フレーマを持つ(`crates/koe-record-core/src/ogg.rs`)。
+  oto は同じ RFC 3533 / 7845 の判断を `ogg` クレートと自前ヘッダで実装しており、この 2 本は
+  同じ問題への独立した実装である。
 - `ogg` crate は純 Rust で CRC/ラシングを実装済み。Opus 固有のヘッダ・granule 計算だけ自前で持つ。
 
 ## 統計 (EncoderStats)

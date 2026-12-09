@@ -16,3 +16,17 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # koe is a workspace with its own lock, flake, and toolchain, so each of the
+  # three needs its own entry. Dependabot reads one directory per entry.
+  - package-ecosystem: cargo
+    directory: /koe
+    schedule:
+      interval: weekly
+  - package-ecosystem: nix
+    directory: /koe
+    schedule:
+      interval: weekly
+  - package-ecosystem: rust-toolchain
+    directory: /koe
+    schedule:
+      interval: weekly

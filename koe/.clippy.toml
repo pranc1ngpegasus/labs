@@ -1,0 +1,6 @@
+# Identical to the repository root's `/.clippy.toml`, and a change belongs in
+# both. Clippy reads this from the manifest directory upwards, so the sandboxed
+# build of `koe/` needs its own copy.
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-unwrap-in-tests = true

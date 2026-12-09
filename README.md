@@ -8,24 +8,29 @@ Rust workspace + Nix flake monorepo that currently houses four projects:
 
 ### [koe](./koe) — 声 (voice)
 
-An **offline recording & transcription tool** for macOS.
+An **offline dictation and meeting recorder** for the desktop. A menu bar app
+records the microphone and the system audio, transcribes on-device, and types a
+dictation into whichever app has focus.
 
-- Captures system audio via Core Audio Process Tap / ScreenCaptureKit
-- Speech recognition uses Apple's on-device SpeechAnalyzer only — no audio ever leaves the machine
-- Core (pipeline, AEC, codecs) is written in Rust; the native layer is a thin Swift shim over macOS frameworks with a uniffi FFI boundary
-- Frontend is `koe-cli` (CLI); a GUI (GPUI) is in design
+- Capture via Core Audio, PulseAudio, and WASAPI, behind one `cfg(target_os)` facade
+- Speech recognition runs on-device: Apple's SpeechAnalyzer on macOS, a GGUF model everywhere else
+- A meeting take and a dictation share one microphone and exclude each other, which is a tested invariant
+- The desktop app is GPUI, with a `tray-icon` status item and an overlay HUD
 
 ```console
-koe record --source system --output meeting.ogg
-koe list --audio-only
-koe transcribe meeting.ogg --format srt
-koe permissions --check
+cd koe
+nix develop
+cargo run -p koe-desktop
 ```
 
-The design spec (`docs/spec/`) and implementation task breakdown (`docs/tasks/`)
-live in [koe/docs](./koe/docs).
+`koe` is its own workspace with its own `Cargo.lock`, `flake.nix`, and checks,
+because its toolchain (cmake, libopus, transcribe.cpp, GPUI, X11) shares nothing
+with the other products. Build and gate it with `nix flake check ./koe`.
 
-**Crate layout:** `koe-core` (pipeline, AEC, codecs, shared state) → `koe-ffi` (uniffi-generated bindings) → `koe-native` (Swift package) + `koe-cli` (CLI binary)
+**Crate layout:** `koe-capture*` (one facade plus a backend per OS) → `koe-record*`
+(mixing, Ogg Opus, WAV) → `koe-session*` (the take and dictation state machines,
+and the on-disk store) → `koe-transcribe*` (SpeechAnalyzer and GGUF backends) →
+`apps/koe-desktop` (the binary)
 
 ### [oto](./oto) — 音 (sound)
 
@@ -88,7 +93,7 @@ tool calling and the memory engine live in [docs/research/](./sui/docs/research)
 
 | Path | Contents |
 | --- | --- |
-| `koe/` | Koe (声) — offline recording & transcription for macOS |
+| `koe/` | Koe (声) — desktop dictation and meeting recorder (own workspace, lock, and flake) |
 | `oto/` | Oto (音) — cross-platform offline microphone recorder (WAV / Ogg+Opus) |
 | `ren/` | Ren (蓮・連・錬) — workflow + memory foundation |
 | `sui/` | Sui (粋・推・遂) — coding-agent TUI |
@@ -121,11 +126,12 @@ The Rust toolchain (latest stable via `rust-overlay`) is provided by the flake.
 | Lint | `cargo clippy --workspace --all-targets -- -D warnings` |
 | Format | `cargo fmt --all` |
 | Full Nix check (same as CI) | `nix flake check` |
-| Build a package | `nix build .#koe` / `.#oto` / `.#ren` / `.#sui` |
+| Build a package | `nix build .#oto` / `.#ren` / `.#sui` |
+| Check koe (own workspace) | `nix flake check ./koe` |
 
 ## Design Principles
 
 - **First-principles thinking + a 5-step design process** (question the requirements → delete → simplify → accelerate cycle time → automate), codified as implementation discipline in each subproject's `AGENTS.md`
 - **No "just in case"** — anything that can be added back later is not built up front
 - **Strict workspace lints** (Rust 2024 edition; `unsafe_code`, `unwrap_used`, and `panic` denied; clippy `pedantic` + `nursery` denied)
-- Each binary (`koe` / `ren` / `sui`) is packaged for Mac/Linux via Nix (crane) and exposed as `packages.<system>.*`
+- Each binary (`ren` / `sui` / `oto`) is packaged for Mac/Linux via Nix (crane) and exposed as `packages.<system>.*`; `koe` builds from its own nested flake

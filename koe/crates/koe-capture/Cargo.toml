@@ -1,0 +1,21 @@
+[package]
+description = "Cross-platform microphone and system audio capture"
+edition.workspace = true
+license.workspace = true
+name = "koe-capture"
+version.workspace = true
+
+[dependencies]
+koe-capture-core.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+koe-capture-linux.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+koe-capture-macos.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+koe-capture-windows.workspace = true

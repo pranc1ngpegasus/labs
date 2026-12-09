@@ -17,3 +17,17 @@ jobs:
     permissions:
       id-token: write
       contents: read
+  # `koe` is a workspace with its own lock and its own flake, so the reusable
+  # workflow above never reaches it. Its checks run here, from its own flake.
+  koe:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: DeterminateSystems/determinate-nix-action@v3
+      - uses: DeterminateSystems/flakehub-cache-action@v3
+      - name: nix flake check ./koe
+        run: nix flake check ./koe --print-build-logs
