@@ -31,7 +31,7 @@ proptest = "=1.12.0"
 stateright = "=0.31.0"
 tempfile = "=3.27.0"
 transcribe-cpp = "=0.4.2"
-tray-icon = { version = "=0.26.1", default-features = false }
+tray-icon = { version = "=0.28.0", default-features = false }
 x11rb = "=0.13.2"
 
 # A lint configured in one workspace does not reach the other, so these tables
