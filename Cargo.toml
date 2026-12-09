@@ -55,7 +55,7 @@ serde = "1.0.228"
 serde_json = "1.0.149"
 sha2 = "0.11.0"
 shiguredo_audio_device = { version = "2026.3", default-features = false }
-shiguredo_opus = { version = "=2026.2.0", default-features = false }
+shiguredo_opus = { version = "=2026.4.0", default-features = false }
 sui-agent = { path = "./sui/sui-agent" }
 sui-app = { path = "./sui/sui-app" }
 sui-llm = { path = "./sui/sui-llm" }
