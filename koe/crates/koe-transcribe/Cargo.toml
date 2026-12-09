@@ -1,0 +1,18 @@
+[package]
+description = "Cross-platform speech-to-text"
+edition.workspace = true
+license.workspace = true
+name = "koe-transcribe"
+version.workspace = true
+
+[dependencies]
+koe-transcribe-core.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
+koe-transcribe-ggml.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+koe-transcribe-macos.workspace = true

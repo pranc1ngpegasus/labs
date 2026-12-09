@@ -1,0 +1,17 @@
+[package]
+description = "Durable session state for koe meetings"
+edition.workspace = true
+license.workspace = true
+name = "koe-session-store"
+version.workspace = true
+
+[dependencies]
+koe-capture-core.workspace = true
+koe-session.workspace = true
+koe-transcribe-core.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

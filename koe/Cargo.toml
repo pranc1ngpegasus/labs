@@ -1,0 +1,72 @@
+[workspace]
+# koe is a product line of its own: an offline dictation and recording tool
+# whose toolchain (cmake, opus, transcribe.cpp, GPUI) shares nothing with the
+# root workspace at the repository root. It keeps its own `Cargo.lock`, so a
+# dependency move in one product no longer invalidates the other's builds.
+members = ["apps/*", "crates/*"]
+resolver = "3"
+
+[workspace.dependencies]
+arboard = "=3.7.0"
+chrono = { version = "=0.4.45", features = ["clock"] }
+enigo = "=0.6.1"
+global-hotkey = "=0.10.0"
+gpui-kit = "=0.9.0"
+koe-capture = { path = "crates/koe-capture" }
+koe-capture-core = { path = "crates/koe-capture-core" }
+koe-capture-linux = { path = "crates/koe-capture-linux" }
+koe-capture-macos = { path = "crates/koe-capture-macos" }
+koe-capture-windows = { path = "crates/koe-capture-windows" }
+koe-record = { path = "crates/koe-record" }
+koe-record-core = { path = "crates/koe-record-core" }
+koe-session = { path = "crates/koe-session" }
+koe-session-store = { path = "crates/koe-session-store" }
+koe-transcribe = { path = "crates/koe-transcribe" }
+koe-transcribe-core = { path = "crates/koe-transcribe-core" }
+koe-transcribe-ggml = { path = "crates/koe-transcribe-ggml" }
+koe-transcribe-macos = { path = "crates/koe-transcribe-macos" }
+libm = { version = "0.2.16", default-features = false }
+opus = "=0.4.0"
+proptest = "=1.12.0"
+stateright = "=0.31.0"
+tempfile = "=3.27.0"
+transcribe-cpp = "=0.4.2"
+tray-icon = { version = "=0.26.1", default-features = false }
+x11rb = "=0.13.2"
+
+# A lint configured in one workspace does not reach the other, so these tables
+# are the root workspace's tables with the same levels. A workspace can only
+# loosen a lint here, never inherit one.
+[workspace.lints.clippy]
+all = "warn"
+doc_link_code = "warn"
+expect_used = "warn"
+missing_const_for_fn = "warn"
+option_if_let_else = "warn"
+panic = "warn"
+pedantic = "warn"
+redundant_clone = "warn"
+redundant_pub_crate = "warn"
+significant_drop_tightening = "warn"
+suboptimal_flops = "warn"
+todo = "warn"
+unwrap_used = "warn"
+use_self = "warn"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.metadata.crane]
+name = "koe"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+version = "2026.11.1"
+
+# The root workspace's release profile, kept with the product: a released
+# `koe-desktop` should not change character because it moved between manifests.
+# The root file carries the measurements behind these two settings.
+[profile.release]
+codegen-units = 1
+lto = "fat"
