@@ -1,8 +1,8 @@
 [workspace]
 # koe is a product line of its own: an offline dictation and recording tool
 # whose toolchain (cmake, opus, transcribe.cpp, GPUI) shares nothing with the
-# root workspace at the repository root. It keeps its own `Cargo.lock`, so a
-# dependency move in one product no longer invalidates the other's builds.
+# root workspace above it. It keeps its own `Cargo.lock`, so a dependency move
+# in one product no longer invalidates the other's builds.
 members = ["apps/*", "crates/*"]
 resolver = "3"
 
