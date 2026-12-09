@@ -12,7 +12,7 @@ depends: [02-architecture]
 
 CLI は **jdx/usage**(<https://github.com/jdx/usage>)の Rust フレームワーク `usage-rs` で定義する。
 workspace の既存依存 `usage = { package = "usage-rs", version = "6", features = ["validation"] }`
-を koe-cli と同一の derive スタイルで使う。
+を derive スタイルで使う(`ren` の CLI が同じ形で使っている)。
 
 usage は「CLI の仕様(KDL)・CLI ツール・Rust フレームワーク」をまとめたプロジェクト(OpenAPI for CLIs)で、
 **1 つの Rust 宣言(実体は KDL 仕様)からコマンド解析・help・シェル completions を導出**できる。
@@ -110,7 +110,7 @@ output extension:
 
 ## 終了コード
 
-koe-cli と同一の割り当てを踏襲する:
+oto の終了コードの割り当て:
 
 | コード | 意味 |
 |---|---|

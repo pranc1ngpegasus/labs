@@ -64,9 +64,9 @@ edition = "2024"
 license = "MIT"
 version = "2026.11.1"
 
-# The root workspace's release profile, kept with the product: a released
-# `koe-desktop` should not change character because it moved between manifests.
-# The root file carries the measurements behind these two settings.
+# A release profile sized for a desktop binary: one codegen unit and fat LTO,
+# so a released `koe-desktop` does not change character when the workspace that
+# builds it changes.
 [profile.release]
 codegen-units = 1
 lto = "fat"

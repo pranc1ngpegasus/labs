@@ -109,12 +109,13 @@ macOS / Linux / Windows で動くプラットフォーム)。リポジトリ内�
 1. **今はマージしない**: クロスプラットフォーム ASR エンジン(whisper.cpp 系 / sherpa-onnx / Vosk 等の
    ローカルエンジン)が未選定のまま、動いている koe を大改造するのは Step 1(要求の具体化)より先回り。
    oto の MVP は録音のみなので、統合メリットもまだ顕在化しない。
-2. **収束を安くする設計は今やる**: エンコーダ・パイプラインの概念は koe-core を踏襲する。
-   さらに **トランスクリプト出力形式は koe の既存スキーマ(koe-core/transcript の JSON cues 等)と
+2. **収束を安くする設計は今やる**: エンコーダ・パイプラインの概念は koe の録音系クレート
+   (`koe-record-core`)を踏襲する。
+   さらに **トランスクリプト出力形式は koe の既存スキーマ(`koe-session-store` の transcripts 等)と
    整合させる**ことを設計方針とする(形式だけ今合わせておく。実装は後)。
 3. **統合判断ポイント = ASR エンジン選定時**: ローカル転写エンジンが決まった時点で、以下から選択する。
    - (a) エンジン抽象を oto に追加し、koe の macOS ASR を oto の macOS エンジンとして取り込む
-     (koe-core / koe-ffi / koe-native の対象部分を oto 側に移管 or 依存)
+     (`koe-transcribe` / `koe-transcribe-macos` の対象部分を oto 側に移管 or 依存)
    - (b) 共通コア(パイプライン・コーデック・トランスクリプト)を 1 クレートに切り出し、両 CLI が使う
    この決定は設計文書に記録し、決定までの「共有クレート切り出し」は行わない(Step 2: 戻せるものは切らない)。
 
@@ -122,8 +123,7 @@ macOS / Linux / Windows で動くプラットフォーム)。リポジトリ内�
 
 - koe の看板機能(転写)は macOS 専用エンジン依存のため、他 OS では「録音だけの koe」になり統合メリットが半減する。
 - koe への統合は libpulse / bindgen / libopus(FOD・パッチ)という重いビルド依存を koe 全体に載せ、
-  また koe-core は koe-ffi に結合しており(例: `codec/ogg.rs` が `koe_ffi::AudioSourceConfig` を使用)
-  流用にはリファクタが要る。
+  また録音系は転写系(`koe-transcribe-core`)とデータ型を共有しており、流用にはリファクタが要る。
 - よって oto は独立クレート群として構築し、収束はエンジン選定時に判断する。
 
 ## 技術選定サマリ
@@ -134,8 +134,8 @@ macOS / Linux / Windows で動くプラットフォーム)。リポジトリ内�
 | Opus エンコード | `shiguredo_opus` (=2026.2.0, default-features 無効) | libopus を静的リンク。Decoder 付きでテストに使える。シンボル衝突回避済み |
 | Ogg ページ組立 | `ogg` | 純 Rust・実績あり。Opus ヘッダ/granule 計算は自前で行う |
 | リサンプル(Opus 経路のみ) | `rubato` | 純 Rust。44.1 kHz 等のデバイスを 48 kHz に揃える |
-| CLI フレームワーク | jdx/usage の Rust 実装 `usage-rs`(`usage = { package = "usage-rs", version = "6", features = ["validation"] }`、workspace 既存) | koe-cli と同一パターン。KDL 仕様 1 つから解析・help・completions を導出できる |
-| シグナル処理 | `tokio::signal` | koe-cli と同一パターン(二度押しで強制終了) |
+| CLI フレームワーク | jdx/usage の Rust 実装 `usage-rs`(`usage = { package = "usage-rs", version = "6", features = ["validation"] }`、workspace 既存) | 1 つの仕様から解析・help・completions を導出できる。`ren` の CLI と同一パターン |
+| シグナル処理 | `tokio::signal` | 二度押しで強制終了 |
 | エラー | `thiserror`(workspace 既存) | koe/sui と同じ流儀。終了コードで分類 |
 
 ## MVP スコープ(確定)
@@ -152,4 +152,4 @@ macOS / Linux / Windows で動くプラットフォーム)。リポジトリ内�
 - opus-rs 仕様: <https://github.com/shiguredo/opus-rs>
 - usage (jdx/usage) — CLI 仕様・CLI ツール・Rust フレームワーク: <https://github.com/jdx/usage> / <https://usage.jdx.dev/>
 - RFC 7845(Ogg Opus): <https://www.rfc-editor.org/rfc/rfc7845>
-- リポジトリ内 koe(パターン参照): [`koe/docs/spec/`](../../koe/docs/spec/00-index.md)
+- リポジトリ内 koe(パターン参照): [`koe/apps/koe-desktop/README.md`](../../koe/apps/koe-desktop/README.md)

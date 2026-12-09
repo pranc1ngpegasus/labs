@@ -1,8 +1,8 @@
 [licenses]
 # The GPUI and tray-icon render path pulls in MPL-2.0, BSL-1.0, BSD-2-Clause,
-# 0BSD, and CC0-1.0 crates. The allow list is the root workspace's list, kept
-# whole rather than trimmed: a license that arrives with a dependency should be
-# a decision about policy, not about which manifest happened to pull it.
+# 0BSD, and CC0-1.0 crates. The list is kept whole rather than trimmed: a
+# license that arrives with a dependency should be a decision about policy, not
+# about which manifest happened to pull it.
 allow = [
   "0BSD",
   "Apache-2.0",
