@@ -32,8 +32,8 @@ depends: [01-requirements, 05-nix-packaging]
 
 - **クレート間依存**: トピック分割(02 参照)のため、クレート間は `[workspace.dependencies]` の
   path 依存で接続する(koe/sui と同じ)。**依存の向きは `oto-cli → oto-core → {oto-capture, oto-encode}` の一方向のみ**。循環はエラー。
-- **workspace-hack**: 依存を追加したら必ず `cargo hakari generate` して `workspace-hack` を
-  再生成し `cargo hakari verify` を通す(CI の `checks.hakari` が fail する)。
+- **依存の追加**: クレートを足したら `[workspace.dependencies]` と各 crate の `Cargo.toml` を
+  更新し、`Cargo.lock` の差分もコミットする。
 - **lockfile**: `Cargo.lock` はコミット済み。`cargo build` で自動更新される差分を必ず含める。
 - **ロックダウン lint**: `unwrap_used` / `panic` / `unsafe_code` が deny のため、
   shiguredo 系クレートの `Result` を `?` で安全に伝播させる設計を守る。
