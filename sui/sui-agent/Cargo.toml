@@ -9,7 +9,6 @@ serde_json = { workspace = true }
 sui-llm = { workspace = true }
 sui-tools = { workspace = true }
 thiserror = { workspace = true }
-workspace-hack.workspace = true
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

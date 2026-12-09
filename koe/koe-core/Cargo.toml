@@ -26,7 +26,6 @@ tokio = { workspace = true, features = [
   "sync",
   "time",
 ] }
-workspace-hack.workspace = true
 
 [lints]
 workspace = true

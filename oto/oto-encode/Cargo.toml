@@ -9,7 +9,6 @@ ogg = { workspace = true }
 rubato = { workspace = true }
 shiguredo_opus = { workspace = true }
 thiserror = { workspace = true }
-workspace-hack = { workspace = true }
 
 [lints]
 workspace = true
