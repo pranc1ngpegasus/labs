@@ -38,9 +38,17 @@
           rustToolchain = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
           craneLib = (inputs.crane.mkLib pkgs).overrideToolchain rustToolchain;
 
+          # `commonCargoSources` keeps `*.rs`, `*.toml`, and `Cargo.lock` only,
+          # so the files a build script reads by path have to be named: the
+          # Swift shim and its header that `koe-transcribe-macos` compiles, and
+          # the proptest corpus that `koe-capture-macos` replays.
           src = pkgs.lib.fileset.toSource {
             root = ./.;
-            fileset = craneLib.fileset.commonCargoSources ./.;
+            fileset = pkgs.lib.fileset.unions [
+              (craneLib.fileset.commonCargoSources ./.)
+              ./crates/koe-transcribe-macos/shim
+              ./crates/koe-capture-macos/proptest-regressions
+            ];
           };
 
           commonArgs = {
@@ -118,9 +126,9 @@
               commonArgs
               // {
                 inherit cargoArtifacts;
-                # `default-members` covers every member, so this is the whole
-                # product. The two proptest settings are the root workspace's,
-                # because a property result has to mean the same thing in both.
+                # `--workspace` covers every member, including the desktop app.
+                # The proptest settings pin the seed and case count so a
+                # property failure reproduces.
                 cargoTestExtraArgs = "--workspace";
                 PROPTEST_DISABLE_FAILURE_PERSISTENCE = "1";
                 PROPTEST_RNG_SEED = "20261205";

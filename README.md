@@ -18,7 +18,8 @@ dictation into whichever app has focus.
 - The desktop app is GPUI, with a `tray-icon` status item and an overlay HUD
 
 ```console
-nix develop ./koe
+cd koe
+nix develop
 cargo run -p koe-desktop
 ```
 
