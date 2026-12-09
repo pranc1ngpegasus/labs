@@ -25,7 +25,7 @@
   version ? "0.0.0",
 }:
 let
-  # Builds every binary in the workspace (ren/koe/sui once they are members).
+  # Builds every binary in the workspace (ren/sui/oto once they are members).
   workspaceBuild = craneLib.buildPackage {
     inherit
       src

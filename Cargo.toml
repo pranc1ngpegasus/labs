@@ -1,9 +1,5 @@
 [workspace]
 members = [
-  "koe/koe-cli",
-  "koe/koe-core",
-  "koe/koe-ffi",
-  "koe/koe-transcribe",
   "oto/oto-capture",
   "oto/oto-cli",
   "oto/oto-core",
@@ -36,14 +32,8 @@ getrandom = "0.4.3"
 gitpatch = "0.7.1"
 ignore = "0.4.23"
 jiff = "0.2.18"
-koe-cli = { path = "koe/koe-cli" }
-koe-core = { path = "koe/koe-core" }
-koe-ffi = { path = "koe/koe-ffi" }
-koe-transcribe = { path = "koe/koe-transcribe" }
-log = "0.4.33"
 objc2 = "0.6.4"
 objc2-app-kit = { version = "0.3.2", default-features = false }
-objc2-av-foundation = { version = "0.3.2", default-features = false }
 objc2-core-media = { version = "0.3.2", default-features = false }
 objc2-foundation = { version = "0.3.2", default-features = false }
 objc2-screen-capture-kit = { version = "0.3.2", default-features = false }
@@ -73,7 +63,6 @@ sui-theme = { path = "./sui/sui-theme" }
 sui-tools = { path = "./sui/sui-tools" }
 sui-widget = { path = "./sui/sui-widget" }
 sui-workflow = { path = "./sui/sui-workflow" }
-symphonia = { version = "0.6.1", default-features = false }
 tantivy = "0.26.1"
 thiserror = "2.0.20"
 tokio = "1.53.1"
@@ -82,7 +71,6 @@ toml_edit = "0.25.13"
 tower = "0.5.3"
 ulid = "3.0.0"
 unicode-width = "0.2.2"
-uniffi = "0.28.3"
 usage = { package = "usage-rs", version = "6", features = ["validation"] }
 wiremock = "0.6.5"
 yaml_serde = "0.10.4"
