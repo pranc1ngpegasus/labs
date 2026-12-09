@@ -81,7 +81,6 @@ CI にオーディオデバイスは無いため、capture 経路は手動で確
 - `checks.fmt` / `checks.clippy`(`--all-targets --all-features -- --deny warnings`):
   oto のコードも厳格 lint(pedantic + nursery、`unsafe_code`/`unwrap_used`/`panic` deny)が必須。
 - `checks.test`: 上記ヘッドレステスト一式。
-- `checks.hakari`: 依存 feature の統合に漏れがないこと(workspace-hack 再生成を忘れると fail)。
 - 実機経路(録音そのもの)は CI では未検証である点を README に明記する。
 
 ## 検証ツール

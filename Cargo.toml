@@ -19,7 +19,6 @@ members = [
   "sui/sui-tools",
   "sui/sui-widget",
   "sui/sui-workflow",
-  "workspace-hack",
 ]
 resolver = "3"
 
@@ -86,7 +85,6 @@ unicode-width = "0.2.2"
 uniffi = "0.28.3"
 usage = { package = "usage-rs", version = "6", features = ["validation"] }
 wiremock = "0.6.5"
-workspace-hack = { path = "./workspace-hack" }
 yaml_serde = "0.10.4"
 
 [workspace.lints.clippy]

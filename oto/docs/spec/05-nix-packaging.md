@@ -17,7 +17,7 @@ depends: [02-architecture]
 flake.nix
 ├─ commonArgs      : src(フィルタ済み), pname=labs-workspace, version=0.0.0, strictDeps
 ├─ cargoArtifacts  : craneLib.buildDepsOnly commonArgs   ← 依存のビルド結果(全プロジェクト共有)
-├─ checks          : fmt / clippy(--all-targets --all-features, -D warnings) / hakari / test
+├─ checks          : fmt / clippy(--all-targets --all-features, -D warnings) / test
 └─ packages        : { sui, koe, ren, oto, default = symlinkJoin … }
 systems            : x86_64-linux, aarch64-linux, aarch64-darwin
 CI                 : ubuntu-latest で `nix flake check`(x86_64-linux のみ)
@@ -180,7 +180,7 @@ FOD の sha256(2026.2.0 リリースアセットから検証済み):
 
 補足:
 
-- **checks(hakari / clippy / test)にも `audioBuildInputs` / `audioEnv` を展開する**。
+- **checks(clippy / test)にも `audioBuildInputs` / `audioEnv` を展開する**。
   特に `checks.test`(workspace `cargo test`)は oto のテストバイナリが `libpulse.so.0` に
   リンクするため `buildInputs` が必須(実行時探索のため `LD_LIBRARY_PATH` も必要なら env で明示)。
 - **`overrideVendorCargoPackage` の注意**: crane の `cargoPatches` は transitive(registry)な

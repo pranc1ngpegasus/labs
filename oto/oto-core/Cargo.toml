@@ -7,7 +7,6 @@ version.workspace = true
 oto-capture = { workspace = true }
 oto-encode = { workspace = true }
 thiserror = { workspace = true }
-workspace-hack = { workspace = true }
 
 [lints]
 workspace = true
