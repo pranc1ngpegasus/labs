@@ -11,7 +11,7 @@ arboard = "=3.7.0"
 chrono = { version = "=0.4.45", features = ["clock"] }
 enigo = "=0.6.1"
 global-hotkey = "=0.10.0"
-gpui-kit = "=0.9.0"
+gpui-kit = "=0.12.0"
 koe-capture = { path = "crates/koe-capture" }
 koe-capture-core = { path = "crates/koe-capture-core" }
 koe-capture-linux = { path = "crates/koe-capture-linux" }
